@@ -1,0 +1,264 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Roboto', 'Open Sans', sans-serif;
+    background: linear-gradient(135deg, #e9f0f5 0%, #d4e0e9 100%);
+    padding: 30px 20px;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Header estilo Citibanamex - SIN FONDO AZUL */
+.header-bancario {
+    background: #ffffff;
+    color: #004481;
+    padding: 25px 30px 20px 30px;
+    text-align: center;
+    border-bottom: 3px solid #ff0000;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo {
+    width: 160px;
+    height: auto;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.header-bancario h1 {
+    font-size: 28px;
+    margin: 10px 0 8px 0;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: #004481;
+}
+
+.header-bancario p {
+    font-size: 14px;
+    color: #666;
+    opacity: 0.8;
+}
+
+/* Formulario */
+form {
+    padding: 30px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    background: #fefefe;
+}
+
+.form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-row.full-width {
+    grid-column: span 2;
+    flex-direction: row;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+label {
+    font-weight: 600;
+    color: #004481;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+input,
+select {
+    padding: 12px 15px;
+    border: 2px solid #e0e6ed;
+    border-radius: 12px;
+    font-size: 15px;
+    transition: all 0.3s;
+    background: #ffffff;
+    font-family: inherit;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #ff0000;
+    box-shadow: 0 0 0 3px rgba(255, 140, 0, 0.1);
+}
+
+input[readonly] {
+    background-color: #f5f7fa;
+    color: #2c3e50;
+    font-weight: 500;
+}
+
+/* Botones */
+button {
+    padding: 12px 28px;
+    border: none;
+    border-radius: 40px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: inherit;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #004481 0%, #003366 100%);
+    color: white;
+    box-shadow: 0 4px 10px rgba(0, 68, 129, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 68, 129, 0.4);
+    background: linear-gradient(135deg, #003366 0%, #002244 100%);
+}
+
+.btn-secondary {
+    background: #f0f4f8;
+    color: #004481;
+    border: 2px solid #004481;
+}
+
+.btn-secondary:hover {
+    background: #004481;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Tarjeta de resumen */
+.resumen-card {
+    background: linear-gradient(135deg, #f8fafc 0%, #eef2f7 100%);
+    margin: 0 30px 20px 30px;
+    padding: 20px;
+    border-radius: 16px;
+    border-left: 5px solid #ff0000;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #1e293b;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Tabla */
+.tabla-container {
+    margin: 0 30px 30px 30px;
+}
+
+.frecuencia-selector {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #f1f5f9;
+    padding: 12px 20px;
+    border-radius: 50px;
+    width: fit-content;
+}
+
+.table-responsive {
+    overflow-x: auto;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th {
+    background: #004481;
+    color: white;
+    padding: 14px 10px;
+    font-weight: 600;
+    text-align: right;
+}
+
+td {
+    padding: 10px;
+    text-align: right;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th:first-child,
+td:first-child {
+    text-align: center;
+    font-weight: 500;
+}
+
+tr:hover {
+    background: #f8fafc;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 20px;
+    background: #f1f5f9;
+    font-size: 12px;
+    color: #475569;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    form {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    .form-row.full-width {
+        grid-column: span 1;
+        flex-direction: column;
+    }
+
+    .container {
+        margin: 0;
+        border-radius: 0;
+    }
+
+    body {
+        padding: 0;
+    }
+
+    .header-bancario h1 {
+        font-size: 22px;
+    }
+
+    .logo {
+        width: 100px;
+    }
+}
