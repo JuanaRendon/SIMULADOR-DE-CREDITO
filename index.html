@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Crédito Personal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Simulador de Crédito Personal</h1>
+
+        <form id="credit-form">
+            <label for="cliente">Nombre del Cliente:</label>
+            <input type="text" id="cliente" placeholder="Ej: Juan Pérez" required>
+
+            <label for="monto">Monto Autorizado ($):</label>
+            <input type="number" id="monto" value="150000" required>
+
+            <label for="comision">Comisión por Apertura con IVA (%):</label>
+            <input type="number" id="comision" value="3" step="0.1" required>
+
+            <label for="plazo">Plazo del Crédito (meses):</label>
+            <select id="plazo">
+                <option value="12">12 meses</option>
+                <option value="24">24 meses</option>
+                <option value="36">36 meses</option>
+                <option value="48" selected>48 meses</option>
+            </select>
+
+            <label for="tasa">Tasa de Interés Anual (%):</label>
+            <input type="number" id="tasa" value="34" step="0.1" required>
+
+            <label for="cat">CAT (Anual Total %):</label>
+            <input type="text" id="cat" readonly>
+
+            <div class="full-width">
+                <button type="button" id="btn-tabla">Mostrar Tabla de Cotización</button>
+                <button type="button" id="btn-limpiar">Limpiar</button>
+            </div>
+        </form>
+
+        <div id="resumen"></div>
+
+        <div id="tabla-container">
+            <label for="frecuencia">Frecuencia de pago:</label>
+            <select id="frecuencia">
+                <option value="mensual">Mensual</option>
+                <option value="quincenal">Quincenal</option>
+                <option value="semanal">Semanal</option>
+            </select>
+            <table id="tabla-amortizacion">
+                <thead>
+                    <tr>
+                        <th>Período</th>
+                        <th>Pago</th>
+                        <th>Interés</th>
+                        <th>IVA</th>
+                        <th>Amortización</th>
+                        <th>Saldo</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
